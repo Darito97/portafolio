@@ -136,12 +136,6 @@ dialog form button{height:35px;width:35px}
 #results p{margin:5px 0 17px}
 #contact form{padding:24px;background:var(--card);border-radius:20px;border:1px solid var(--line)}
 #contact input,#contact textarea{background:var(--bg)}
-#contact a[href*=linkedin] svg{color:#fff;background:#0a66c2;border-radius:3px;padding:2px}
-#contact a[href*=github] svg{color:var(--ink)}
-#contact a[href*=wa] svg{color:white;background:#128c47;border-radius:50%;padding:2px}
-#contact a[href^=mailto]{background:var(--card);border:1px solid var(--line);color:var(--ink)}
-#contact a[href^=mailto] svg{color:var(--ink)}
-#contact a svg{width:23px;height:23px}
 #career{display:block}
 #career>div:last-child{width:100%}
 @media(min-width:960px){
@@ -167,7 +161,6 @@ dialog{padding:18px}
 .thumbs button{overflow:hidden;border:2px solid transparent;border-radius:9px;opacity:.65}
 .thumbs [aria-pressed=true],.thumbs button:hover{border-color:var(--accent);opacity:1}
 .thumbs svg{display:block;width:100%}
-#contact a[href*=wa] svg{background:#25d366}
 
 .contact-panel>.row{margin-top:18px;justify-content:center;gap:10px;min-width:0}
 .contact-panel #address{font-size:15px;max-width:100%}
@@ -247,3 +240,14 @@ dialog{padding:18px}
 @media(min-width:851px){#lanes .lane{grid-template-columns:180px minmax(0,1fr);gap:12px}}
 @media(max-width:850px){#lanes .lane{gap:5px;margin:16px 0}}
 #lanes h3{font-size:21px;margin-bottom:20px}#lanes .softTitle{border-top:1px solid var(--line);padding-top:32px;margin-top:36px}
+
+#contact>div:first-child .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px}
+#contact a[href^="mailto:"]{--brand:#bf460f}
+#contact a[href*="github.com"]{--brand:#24292f}
+#contact a[href*="linkedin.com"]{--brand:#0a66c2}
+#contact a[href*="wa.me"]{--brand:#08794c}
+#contact a{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--brand);color:#fff;border:1px solid #ffffff21;border-radius:28px;height:48px;padding:0 8px;font-size:15px;font-weight:600;transition:filter .16s}
+#contact a svg{width:21px;height:21px;color:#fff}
+#contact a:hover{filter:brightness(1.06)}
+#contact a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:360px){#contact a{font-size:14px;gap:6px}}
