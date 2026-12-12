@@ -228,7 +228,7 @@ dialog{padding:18px}
 .timeline:before{display:none}
 .timeline>li:not(:last-child):before,.timeline>li:not(:last-child):after{content:"";position:absolute;left:var(--rail);pointer-events:none}
 .timeline>li:not(:last-child):before{top:39px;height:calc(100% - 26px);width:2px;background:var(--accent);opacity:.48;transform:translateX(-50%)}
-.timeline>li:not(:last-child):after{top:calc(50% + 18px);width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg)}
+.timeline>li:not(:last-child):after{top:calc(50% + 18px);width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateX(-50%) rotate(-135deg)}
 @media(max-width:850px){
 .timeline>li:not(:last-child):before{top:35px;height:calc(100% + 18px)}
 .timeline>li:not(:last-child):after{top:calc(50% + 37px)}
