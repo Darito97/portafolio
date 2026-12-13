@@ -252,3 +252,43 @@ dialog{padding:18px}
 #contact a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:360px){#contact a{font-size:14px;gap:6px}}
 #contact form input,#contact form .btn.primary{box-sizing:border-box;width:100%;height:50px}
+
+@media(max-width:850px){
+ header #menu,header nav a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ header #menu{
+  appearance:none;position:relative;overflow:hidden;border-radius:50%;width:44px;height:44px;
+  font-size:0;color:var(--ink);background:transparent;
+  transition:background-color .18s,color .18s,border-color .18s,transform .16s
+ }
+ header #menu:focus:not(:focus-visible){outline:none}
+ header #menu:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+ header #menu:before,header #menu:after{
+  content:"";position:absolute;width:18px;height:2px;background:currentColor;border-radius:4px;
+  transform:translateY(-5px);box-shadow:0 5px 0 currentColor;
+  transition:transform .24s ease,box-shadow .16s
+ }
+ header #menu:after{transform:translateY(5px);box-shadow:none}
+ header #menu[aria-expanded="true"],header #menu:active{
+  background:color-mix(in srgb,var(--accent) 13%,transparent);
+  color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))
+ }
+ header #menu:active{transform:scale(.94)}
+ header #menu[aria-expanded="true"]:before{transform:rotate(45deg);box-shadow:0 0 0 transparent}
+ header #menu[aria-expanded="true"]:after{transform:rotate(-45deg)}
+ header nav,header nav.open{
+  display:flex;position:absolute;inset:100% 0 auto;width:100%;max-height:calc(100dvh - 76px);
+  overflow-y:auto;padding:12px var(--gutter) 18px;z-index:4;gap:6px;flex-direction:column;
+  align-items:stretch;background:var(--card);border-bottom:1px solid var(--line);
+  clip-path:inset(0 0 100%);opacity:0;visibility:hidden;pointer-events:none;
+  transition:clip-path .24s ease-in-out,opacity .2s ease,visibility 0s .24s
+ }
+ header nav.open{clip-path:inset(0);opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+ header nav a{width:100%;min-height:44px;padding:0 12px;border-radius:12px;transition:background-color .16s}
+ header nav a:active{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+}
+@media(max-width:850px) and (hover:hover){
+ header #menu:hover,header nav a:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){
+ header nav,header nav.open,header #menu,header #menu:before,header #menu:after,header nav a{transition:none}
+}
