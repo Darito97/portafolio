@@ -251,3 +251,4 @@ dialog{padding:18px}
 #contact a:hover{filter:brightness(1.06)}
 #contact a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:360px){#contact a{font-size:14px;gap:6px}}
+#contact form input,#contact form .btn.primary{box-sizing:border-box;width:100%;height:50px}
