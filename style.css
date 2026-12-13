@@ -293,3 +293,7 @@ dialog{padding:18px}
  header nav,header nav.open,header #menu,header #menu:before,header #menu:after,header nav a{transition:none}
 }
 header #theme{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;padding:0;line-height:0;-webkit-tap-highlight-color:transparent}header #theme svg{display:block}header #lang{justify-content:center;min-width:36px}
+@media(max-width:850px){
+ .hero .row.actions{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .hero .actions a.btn{width:100%;min-width:0;padding-inline:6px;justify-content:center}
+}
