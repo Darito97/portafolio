@@ -227,6 +227,24 @@ document.querySelectorAll('.milestone button').forEach(button=>{
  dialog.onclick=event=>{
   if(event.target!==dialog)return
   const box=dialog.getBoundingClientRect()
-  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close()
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dismissDialog(dialog)
  }
+})
+
+function dismissDialog(dialog){
+ if(!dialog.open || dialog.classList.contains('closing'))return
+ if(reduced.matches){dialog.close();return}
+ dialog.classList.add('closing')
+ const finish=()=>{
+  dialog.classList.remove('closing')
+  if(dialog.open)dialog.close()
+ }
+ const exit=dialog.getAnimations().find(a=>a.animationName==='dialogOut')
+ if(exit)exit.finished.then(finish,finish)
+ else finish()
+}
+document.querySelectorAll('dialog').forEach(dialog=>{
+ const dismiss=e=>{e.preventDefault();dismissDialog(dialog)}
+ dialog.addEventListener('cancel',dismiss)
+ dialog.querySelector('form[method="dialog"]').addEventListener('submit',dismiss)
 })

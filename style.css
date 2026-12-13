@@ -318,3 +318,13 @@ header #theme{display:grid;place-items:center;width:44px;height:44px;border-radi
  .hero .actions .primary:hover{background:#ce4c13}
  .hero .actions a.btn:not(.primary):hover{color:var(--ink)}
 }
+
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:dialogIn 240ms cubic-bezier(.2,.85,.3,1) both}
+ dialog[open]::backdrop{animation:veilIn 200ms ease-out both}
+ dialog[open].closing{animation:dialogOut 160ms ease-in both}
+ dialog[open].closing::backdrop{animation:veilIn 160ms ease-in reverse both}
+}
+@keyframes dialogIn{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes dialogOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
