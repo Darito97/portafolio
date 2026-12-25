@@ -168,7 +168,7 @@ const views=[
  [['Tablero','Board','Backlog','Sprint','QA'],['Temporizador','Timer','01:24:36','UI','API'],['Registro','Log','09:00','12:00','15:00']],
  [['Catálogo','Catalog','Telchac','Mérida','Conkal'],['Filtros','Filters','2+','90 m²','MXN'],['Ficha','Listing','Telchac','160 m²','WhatsApp']]
 ]
-const urls=['https://meeew-web.vercel.app/',null,'https://nebula-cotizador-demo.vercel.app/','https://sabores-de-telchac.vercel.app/']
+const urls=['https://meeew-landing.vercel.app/',null,'https://nebula-cotizador-demo.vercel.app/','https://sabores-de-telchac.vercel.app/']
 function graphic(id,v){
  const data=views[id][v],title=data[+en]
  const labels=data.slice(2).map(x=>en?({'Nómina':'Payroll','Despensa':'Groceries','1 × Agua':'1 × Water','IVA':'Tax'}[x]||x):x)
